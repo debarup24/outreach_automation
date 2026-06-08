@@ -50,8 +50,8 @@ try {
 
   const emailResult = await sendOutreachEmail(result.finalLeads);
 
-  // console.log(`✔️ Emails Sent: ${emailResult.successfulEmails}`);
-  // console.log(`❌ Emails Failed: ${emailResult.failedEmails}`);
+  console.log(`✔️ Emails Sent: ${emailResult.successfulEmails}`);
+  console.log(`❌ Emails Failed: ${emailResult.failedEmails}`);
 
   console.log("🚀 Outreach Completed");
   //console.log(result);

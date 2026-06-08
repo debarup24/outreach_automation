@@ -95,62 +95,63 @@ export const sendOutreachEmail = async (finalLeads) => {
     console.log("======");
 
     // Email - Prod
-    //   const results = await Promise.allSettled(
-    //     finalLeads.map((lead) =>
-    //       sendEmail({
-    //         toEmail: lead.email,
-    //         toName: lead.firstName,
-    //         subject: `Hey ${lead.firstName}, how are you doing @ ${lead.company}`,
-    //         htmlContent: `
-    //   <p>Hi ${lead.firstName},</p>
+    const results = await Promise.allSettled(
+      finalLeads.map((lead) =>
+        sendEmail({
+          toEmail: lead.email,
+          toName: lead.firstName,
+          subject: `Hey ${lead.firstName}, how are you doing @ ${lead.company}`,
+          htmlContent: `
+      <p>Hi ${lead.firstName},</p>
 
-    //   <p>I noticed your work at ${lead.company} and wanted to reach out through my own outreach automation software</p>
+      <p>I noticed your work at ${lead.company} and wanted to reach out through my own outreach automation software</p>
 
-    //   <p>Would love to connect.</p>
+      <p>Would love to connect.</p>
 
-    //   <p>Best Regards,<br/>Debarup</p>
+      <p>Best Regards,<br/>Debarup</p>
 
-    //   <p> <strong>**NOTE</strong> : I am a software developer, I am testing an outreach automation software, developed by me. So before pushing the code I'am testing in real. You are probably working in FinTech domain - and this is the reason you are receiving this email. Kindly Ignore this mail!<br/>Have a great day</p>
-    // `,
-    //       }),
-    //     ),
-    //   );
+      <p> <strong>**NOTE</strong> : I am a software developer, I am testing an outreach automation software, developed by me. So before pushing the code I'am testing in real. You are probably working in Fashioin industry - and this is the reason you are receiving this email. Kindly Ignore this mail!<br/>Have a great day</p>
+    `,
+        }),
+      ),
+    );
 
-    //   //check which one fail
-    //   results.forEach((result, index) => {
-    //     if (result.status === "rejected") {
-    //       console.log(`Email ${index + 1} failed:`, result.reason?.message);
-    //     }
-    //   });
+    //check which one fail
+    results.forEach((result, index) => {
+      if (result.status === "rejected") {
+        console.log(`Email ${index + 1} failed:`, result.reason?.message);
+      }
+    });
 
-    //   const successfulEmails = results.filter(
-    //     (result) => result.status === "fulfilled",
-    //   ).length;
+    // how many
+    const successfulEmails = results.filter(
+      (result) => result.status === "fulfilled",
+    ).length;
 
-    //   const failedEmails = results.filter(
-    //     (result) => result.status === "rejected",
-    //   ).length;
+    const failedEmails = results.filter(
+      (result) => result.status === "rejected",
+    ).length;
 
-    //   console.log(
-    //     `✔️ Outreach Successful | Sent: ${successfulEmails} | Failed: ${failedEmails}`,
-    //   );
+    console.log(
+      `✔️ Outreach Successful | Sent: ${successfulEmails} | Failed: ${failedEmails}`,
+    );
 
     // == Email Ends - prod ==
 
     // +++++ Testing brevo send :  +++++++
 
-    await sendEmail({
-      toEmail: "debarupsarkar.it2021@nsec.ac.in",
-      toName: "Debarup",
-      subject: `Hey Debaru, how are you doing`,
-      htmlContent: `<p>Hi Deba, </p> <p>I noticed your work at Vocallabs and wanted to reach out through my own outreach automation software</p> <p>Would love to connect.</p> <p>Best Regards,<br/>Debarup</p> <p> **NOTE : I am a software developer, I am testing an outreach automation software, developed by me. So before pushing the code I'am testing it in real. You are probably working in FinTech domain - and this is the reason you are receiving this email. Kindly Ignore this mail! Have a great day</p>`,
-    });
+    // await sendEmail({
+    //   toEmail: "debarupsarkar.it2021@nsec.ac.in",
+    //   toName: "Debarup",
+    //   subject: `Hey Debaru, how are you doing`,
+    //   htmlContent: `<p>Hi Deba, </p> <p>I noticed your work at Vocallabs and wanted to reach out through my own outreach automation software</p> <p>Would love to connect.</p> <p>Best Regards,<br/>Debarup</p> <p> **NOTE : I am a software developer, I am testing an outreach automation software, developed by me. So before pushing the code I'am testing it in real. You are probably working in FinTech domain - and this is the reason you are receiving this email. Kindly Ignore this mail! Have a great day</p>`,
+    // });
 
-    // return {
-    //   successfulEmails,
-    //   failedEmails,
-    //   results,
-    // };
+    return {
+      successfulEmails,
+      failedEmails,
+      results,
+    };
   } catch (error) {
     console.error("sendOutreachEmail Error::", error);
     throw error;
